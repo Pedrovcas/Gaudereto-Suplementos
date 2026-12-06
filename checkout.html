@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="IMGS/logoGS.png">
+
+  <link rel="stylesheet" href="IMGS/style.css?v=20261206f">
+  <link rel="stylesheet" href="produtos.css?v=20261206f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <title>Finalizar compra | Gaudereto Suplementos</title>
+</head>
+
+<body>
+
+<header>
+
+    <!-- Barra superior -->
+    <div class="top-bar">
+      <p>PARCELAMENTO EM 6X SEM JUROS</p>
+    </div>
+
+    <!-- Cabeçalho -->
+    <div class="header-main">
+
+      <div class="logo">
+        <a href="index.html">
+          <img src="IMGS/logoGS.png" alt="Gaudereto Suplementos">
+        </a>
+      </div>
+
+      <form class="search-box" role="search" action="produtos.html" method="get">
+        <input type="text" name="busca" placeholder="O que você está procurando?" aria-label="Buscar produto">
+        <button type="submit" aria-label="Pesquisar">🔍</button>
+      </form>
+
+      <div class="header-icons">
+        <a href="#">Rastrear Pedido</a>
+        <a href="login.html">Login</a>
+        <a href="#">❤</a>
+        <a href="carrinho.html">🛒</a>
+      </div>
+
+    </div>
+
+    <!-- Menu -->
+    <nav class="menu">
+      <ul>
+        <li class="menu-produtos">
+          <a href="produtos.html">TODOS OS PRODUTOS</a>
+          <div class="mega-menu">
+            <div class="mega-menu-inner">
+              <div class="mega-col">
+                <h4>Categorias</h4>
+                <a href="whey.html">Whey Protein</a>
+                <a href="creatina.html">Creatinas</a>
+                <a href="pre-treino.html">Pré-Treinos</a>
+                <a href="barrinha.html">Barrinhas de Proteína</a>
+                <a href="produtos.html?filtro=kit">Kits Promocionais</a>
+                <a href="produtos.html?filtro=termogenico">Termogênicos</a>
+              </div>
+              <div class="mega-col">
+                <h4>Mais vendidos</h4>
+                <a href="produto.html?id=whey-absolut-900g">Whey Protein Absolut 900g</a>
+                <a href="produto.html?id=whey-pro-1kg">Whey Protein Pro 1kg</a>
+                <a href="produto.html?id=creatina-max-300g">Creatina Max 300g</a>
+                <a href="produto.html?id=pre-treino-gel-300g">Pré-treino Gel 300g</a>
+                <a href="produto.html?id=termogenico-black-skull-100">Termogênico Black Skull</a>
+              </div>
+              <div class="mega-col mega-destaque">
+                <h4>Ofertas</h4>
+                <p class="mega-oferta">Frete grátis acima de R$ 250,00 para Brasília - DF e região. Aproveite os kits com desconto.</p>
+                <a class="mega-btn" href="produtos.html">Ver todos os produtos</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a href="whey.html">WHEY PROTEIN</a></li>
+        <li><a href="creatina.html">CREATINA</a></li>
+        <li><a href="pre-treino.html">PRÉ-TREINO</a></li>
+        <li><a href="barrinha.html">BARRINHAS</a></li>
+        <li><a href="objetivos.html">OBJETIVOS</a></li>
+      </ul>
+    </nav>
+
+    <!-- Barra vermelha -->
+    <div class="announce-bar">
+      <h3><span>🚚 Frete grátis em compras acima de R$ 250,00</span></h3>
+
+      <select class="region-select" aria-label="Região de entrega">
+        <option value="DF">Brasília - DF</option>
+        <option value="CO">Centro-Oeste</option>
+        <option value="SE">Sudeste</option>
+        <option value="SUL">Sul</option>
+        <option value="NE">Nordeste</option>
+        <option value="NORTE">Norte</option>
+      </select>
+    </div>
+
+  </header>
+
+<main class="checkout-page">
+    <div class="checkout-topo">
+      <a href="carrinho.html" class="checkout-voltar">← Voltar ao carrinho</a>
+      <h1 class="checkout-titulo">Finalizar compra</h1>
+      <p class="checkout-seguro">🔒 Ambiente 100% seguro · Seus dados estão protegidos</p>
+
+      <ol class="checkout-passos" aria-label="Etapas da compra">
+        <li class="concluido"><a href="carrinho.html">Carrinho</a></li>
+        <li class="ativo">Identificação</li>
+        <li>Entrega</li>
+        <li>Pagamento</li>
+      </ol>
+    </div>
+
+    <div id="checkout-vazio" class="cart-vazio" hidden>
+      <p>Seu carrinho está vazio.</p>
+      <a href="produtos.html" class="produto-btn">VER PRODUTOS</a>
+    </div>
+
+    <div id="checkout-conteudo" class="checkout-wrap" hidden>
+
+      <form id="checkout-form" class="checkout-form" novalidate>
+
+        <!-- 1. Identificação -->
+        <section class="checkout-bloco" id="ck-bloco-identificacao">
+          <div class="checkout-bloco-topo">
+            <span class="checkout-num">1</span>
+            <div>
+              <h2>Identificação</h2>
+              <p>Informe seus dados para acompanhar o pedido.</p>
+            </div>
+          </div>
+
+          <div class="checkout-grid">
+            <label class="checkout-campo campo-full">E-mail *
+              <input type="email" id="ck-email" name="email" placeholder="voce@email.com" autocomplete="email" required>
+            </label>
+
+            <label class="checkout-campo campo-full">Nome completo *
+              <input type="text" id="ck-nome" name="nome" placeholder="Seu nome completo" autocomplete="name" required>
+            </label>
+
+            <label class="checkout-campo">CPF *
+              <input type="text" id="ck-cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off" required>
+            </label>
+
+            <label class="checkout-campo">Telefone / WhatsApp *
+              <input type="tel" id="ck-telefone" name="telefone" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" autocomplete="tel" required>
+            </label>
+          </div>
+        </section>
+
+        <!-- 2. Entrega -->
+        <section class="checkout-bloco" id="ck-bloco-entrega">
+          <div class="checkout-bloco-topo">
+            <span class="checkout-num">2</span>
+            <div>
+              <h2>Entrega</h2>
+              <p>Onde você quer receber seu pedido?</p>
+            </div>
+          </div>
+
+          <div class="checkout-grid">
+            <label class="checkout-campo">CEP *
+              <input type="text" id="ck-cep" name="cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code" required>
+              <small class="checkout-ajuda" id="ck-cep-status" role="status"></small>
+            </label>
+
+            <label class="checkout-campo campo-full">Endereço *
+              <input type="text" id="ck-endereco" name="endereco" placeholder="Rua, avenida..." autocomplete="street-address" required>
+            </label>
+
+            <label class="checkout-campo">Número *
+              <input type="text" id="ck-numero" name="numero" placeholder="123" autocomplete="off" required>
+            </label>
+
+            <label class="checkout-campo">Complemento
+              <input type="text" id="ck-complemento" name="complemento" placeholder="Apto, bloco (opcional)" autocomplete="off">
+            </label>
+
+            <label class="checkout-campo">Bairro *
+              <input type="text" id="ck-bairro" name="bairro" placeholder="Seu bairro" autocomplete="address-level3" required>
+            </label>
+
+            <label class="checkout-campo">Cidade *
+              <input type="text" id="ck-cidade" name="cidade" placeholder="Sua cidade" autocomplete="address-level2" required>
+            </label>
+
+            <label class="checkout-campo">Estado (UF) *
+              <select id="ck-uf" name="uf" autocomplete="address-level1" required>
+                <option value="">Selecione</option>
+                <option value="AC">Acre</option>
+                <option value="AL">Alagoas</option>
+                <option value="AP">Amapá</option>
+                <option value="AM">Amazonas</option>
+                <option value="BA">Bahia</option>
+                <option value="CE">Ceará</option>
+                <option value="DF">Distrito Federal</option>
+                <option value="ES">Espírito Santo</option>
+                <option value="GO">Goiás</option>
+                <option value="MA">Maranhão</option>
+                <option value="MT">Mato Grosso</option>
+                <option value="MS">Mato Grosso do Sul</option>
+                <option value="MG">Minas Gerais</option>
+                <option value="PA">Pará</option>
+                <option value="PB">Paraíba</option>
+                <option value="PR">Paraná</option>
+                <option value="PE">Pernambuco</option>
+                <option value="PI">Piauí</option>
+                <option value="RJ">Rio de Janeiro</option>
+                <option value="RN">Rio Grande do Norte</option>
+                <option value="RS">Rio Grande do Sul</option>
+                <option value="RO">Rondônia</option>
+                <option value="RR">Roraima</option>
+                <option value="SC">Santa Catarina</option>
+                <option value="SP">São Paulo</option>
+                <option value="SE">Sergipe</option>
+                <option value="TO">Tocantins</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="checkout-frete" id="ck-frete-box">
+            <div class="checkout-frete-icone">🚚</div>
+            <div>
+              <strong>Entrega padrão</strong>
+              <p id="ck-frete-info">Informe o CEP para calcular o frete.</p>
+            </div>
+            <span class="checkout-frete-valor" id="ck-frete-valor"></span>
+          </div>
+        </section>
+
+        <!-- 3. Pagamento -->
+        <section class="checkout-bloco" id="ck-bloco-pagamento">
+          <div class="checkout-bloco-topo">
+            <span class="checkout-num">3</span>
+            <div>
+              <h2>Pagamento</h2>
+              <p>Escolha como deseja pagar. É rápido e seguro.</p>
+            </div>
+          </div>
+
+          <div class="checkout-pagamentos">
+            <label class="checkout-pagamento">
+              <input type="radio" name="pagamento" value="pix" checked>
+              <span class="checkout-pag-icone">
+                <svg viewBox="0 0 22 22"><rect x="5" y="5" width="12" height="12" rx="2.5" transform="rotate(45 11 11)" fill="#32BCAD"/></svg>
+              </span>
+              <span class="checkout-pag-texto">
+                <strong>Pix</strong>
+                <small>5% de desconto · aprovação imediata</small>
+              </span>
+            </label>
+
+            <label class="checkout-pagamento">
+              <input type="radio" name="pagamento" value="cartao">
+              <span class="checkout-pag-icone">💳</span>
+              <span class="checkout-pag-texto">
+                <strong>Cartão de crédito</strong>
+                <small>Até 6x sem juros</small>
+              </span>
+            </label>
+
+            <label class="checkout-pagamento">
+              <input type="radio" name="pagamento" value="boleto">
+              <span class="checkout-pag-icone">📄</span>
+              <span class="checkout-pag-texto">
+                <strong>Boleto bancário</strong>
+                <small>5% de desconto · vencimento em 3 dias úteis</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="checkout-cartao" id="ck-cartao" hidden>
+            <div class="checkout-grid">
+              <label class="checkout-campo campo-full">Número do cartão
+                <input type="text" id="ck-card-numero" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="cc-number">
+              </label>
+
+              <label class="checkout-campo campo-full">Nome impresso no cartão
+                <input type="text" id="ck-card-nome" placeholder="Como está no cartão" autocomplete="cc-name">
+              </label>
+
+              <label class="checkout-campo">Validade
+                <input type="text" id="ck-card-validade" inputmode="numeric" maxlength="5" placeholder="MM/AA" autocomplete="cc-exp">
+              </label>
+
+              <label class="checkout-campo">CVV
+                <input type="text" id="ck-card-cvv" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="cc-csc">
+              </label>
+
+              <label class="checkout-campo campo-full">Parcelas
+                <select id="ck-parcelas">
+                  <option value="1">1x sem juros</option>
+                  <option value="2">2x sem juros</option>
+                  <option value="3">3x sem juros</option>
+                  <option value="4">4x sem juros</option>
+                  <option value="5">5x sem juros</option>
+                  <option value="6">6x sem juros</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <p class="checkout-pag-aviso" id="ck-pag-aviso"></p>
+        </section>
+
+        <label class="checkout-termos">
+          <input type="checkbox" id="ck-termos">
+          <span>Li e concordo com os <a href="#">termos de uso</a> e a <a href="#">política de privacidade</a>, e autorizo o processamento dos meus dados para concluir a compra.</span>
+        </label>
+
+        <p class="checkout-erro" id="ck-erro" role="alert"></p>
+
+        <button type="submit" class="checkout-finalizar" id="ck-finalizar">FINALIZAR COMPRA</button>
+        <p class="checkout-simulado">🔒 Compra simulada: nenhum pagamento real será processado.</p>
+      </form>
+
+      <aside class="checkout-resumo" aria-label="Resumo do pedido">
+        <h2>Resumo do pedido</h2>
+
+        <div class="checkout-itens" id="ck-itens"></div>
+
+        <form class="cart-cupom" id="ck-cupom-form" novalidate>
+          <span class="cart-cupom-label">Cupom:</span>
+          <input type="text" id="ck-cupom" placeholder="Digite aqui" autocomplete="off">
+          <button type="submit">ok</button>
+        </form>
+        <p class="cart-cupom-msg" id="ck-cupom-msg" role="status"></p>
+
+        <div class="cart-linha">
+          <span>Sub total</span>
+          <strong id="ck-subtotal">R$ 0,00</strong>
+        </div>
+
+        <div class="cart-linha cart-linha-desconto">
+          <span>Desconto</span>
+          <strong id="ck-desconto">R$ 0,00</strong>
+        </div>
+
+        <div class="cart-linha">
+          <span id="ck-frete-label">Frete</span>
+          <strong id="ck-frete">R$ 0,00</strong>
+        </div>
+
+        <div class="cart-linha cart-linha-desconto" id="ck-desconto-pagamento-linha" hidden>
+          <span id="ck-desconto-pagamento-label">Desconto Pix (5%)</span>
+          <strong id="ck-desconto-pagamento">R$ 0,00</strong>
+        </div>
+
+        <div class="cart-linha cart-total">
+          <span>Total</span>
+          <strong id="ck-total">R$ 0,00</strong>
+        </div>
+
+        <p class="cart-pix" id="ck-pix"></p>
+
+        <p class="cart-obs" id="ck-obs">Frete grátis por região. Informe o CEP para ver o valor e o prazo.</p>
+
+        <a href="carrinho.html" class="checkout-editar">← Editar carrinho</a>
+
+        <div class="checkout-selos">
+          <span>🔒 Compra segura</span>
+          <span>🚚 Entrega em todo o Brasil</span>
+        </div>
+      </aside>
+
+    </div>
+
+    <section class="checkout-sucesso" id="checkout-sucesso" hidden>
+      <div class="checkout-sucesso-icone">✓</div>
+      <h1>Pedido confirmado!</h1>
+      <p class="checkout-sucesso-sub">Obrigado pela compra, <strong id="ck-sucesso-nome">cliente</strong>!</p>
+      <p class="checkout-sucesso-numero">Pedido <strong id="ck-sucesso-numero"></strong></p>
+
+      <div class="checkout-sucesso-pagamento" id="ck-sucesso-pagamento"></div>
+
+      <ul class="checkout-sucesso-itens" id="ck-sucesso-itens"></ul>
+
+      <div class="checkout-sucesso-total">
+        <span>Total</span>
+        <strong id="ck-sucesso-total">R$ 0,00</strong>
+      </div>
+
+      <p class="checkout-sucesso-entrega" id="ck-sucesso-entrega"></p>
+
+      <p class="checkout-sucesso-dica">Para ver este pedido depois, acesse sua conta com o e-mail informado na compra.</p>
+
+      <div class="checkout-sucesso-acoes">
+        <a href="minha-conta.html" class="checkout-finalizar checkout-sucesso-btn">VER MEUS PEDIDOS</a>
+        <a href="produtos.html" class="checkout-finalizar checkout-sucesso-btn checkout-btn-secundario">CONTINUAR COMPRANDO</a>
+      </div>
+    </section>
+  </main>
+
+<footer class="rodape">
+    <div class="rodape-container">
+
+      <!-- NEWSLETTER -->
+      <div class="rodape-newsletter">
+        <h3 class="newsletter-titulo">Não perca as novidades</h3>
+
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.reset();">
+          <input type="email" placeholder="E-mail" aria-label="Seu e-mail" required>
+          <button type="submit" class="newsletter-btn">ASSINAR NEWSLETTER</button>
+
+          <label class="newsletter-termos">
+            <input type="checkbox" required>
+            <span>Eu li e concordo com os termos de uso.</span>
+          </label>
+        </form>
+      </div>
+
+      <!-- LINKS -->
+      <div class="rodape-links">
+        <div class="rodape-marca">
+          <img src="IMGS/logoGS.png" alt="Gaudereto Suplementos" class="rodape-logo">
+          <p>Suplementos e acessórios com entrega em todo o Brasil.</p>
+        </div>
+
+        <div>
+          <h4>Atendimento</h4>
+          <ul>
+            <li><a href="#">Rastrear meu pedido</a></li>
+            <li><a href="#">Problemas com meu pedido?</a></li>
+            <li><a href="#">Perguntas frequentes (FAQ)</a></li>
+            <li><a href="consultoria.html">Consultoria</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Institucional</h4>
+          <ul>
+            <li><a href="#">Sobre a Gaudereto</a></li>
+            <li><a href="#">Contato</a></li>
+            <li><a href="#">Trabalhe conosco</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Políticas</h4>
+          <ul>
+            <li><a href="politica-de-frete.html">Política de frete</a></li>
+            <li><a href="#">Política de privacidade</a></li>
+            <li><a href="#">Termos e condições</a></li>
+            <li><a href="#">Troca e devolução</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PAGAMENTO, ENTREGA, SEGURANÇA, REDES -->
+      <div class="rodape-info">
+
+        <div>
+          <h4>Formas de pagamento</h4>
+          <div class="pagamentos">
+
+            <span class="pag pag-visa" title="Visa">VISA</span>
+
+            <span class="pag" title="Mastercard">
+              <svg viewBox="0 0 32 20" class="pag-mc">
+                <circle cx="11" cy="10" r="8" fill="#EB001B"/>
+                <circle cx="21" cy="10" r="8" fill="#F79E1B"/>
+                <path d="M16 3.755 A8 8 0 0 1 16 16.245 A8 8 0 0 1 16 3.755Z" fill="#FF5F00"/>
+              </svg>
+            </span>
+
+            <span class="pag pag-elo" title="Elo">elo</span>
+
+            <span class="pag pag-pix" title="Pix">
+              <svg viewBox="0 0 22 22">
+                <rect x="5" y="5" width="12" height="12" rx="2.5" transform="rotate(45 11 11)" fill="#32BCAD"/>
+              </svg>
+              pix
+            </span>
+
+            <span class="pag pag-amex" title="American Express">AMEX</span>
+
+          </div>
+        </div>
+
+        <div>
+          <h4>Entrega</h4>
+          <p class="rodape-texto">Entregamos em todo o Brasil.</p>
+        </div>
+
+        <div>
+          <h4>Segurança</h4>
+          <div class="seguranca">
+            <svg viewBox="0 0 24 24"><path d="M12 2 L20 6 V12 C20 17 16.5 21 12 22 C7.5 21 4 17 4 12 V6 Z"/><polyline points="8.5 12 11 14.5 15.5 9.5"/></svg>
+            <span>Compra 100% segura</span>
+          </div>
+        </div>
+
+        <div>
+          <h4>Redes sociais</h4>
+          <ul class="redes">
+
+            <li>
+              <a href="https://www.instagram.com/gaudereto_suplementos" class="rede" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="url(#grad-instagram)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <defs>
+                    <linearGradient id="grad-instagram" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0" stop-color="#FEDA75"/>
+                      <stop offset="0.4" stop-color="#FA7E1E"/>
+                      <stop offset="0.7" stop-color="#D62976"/>
+                      <stop offset="1" stop-color="#4F5BD5"/>
+                    </linearGradient>
+                  </defs>
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="0.8" fill="url(#grad-instagram)"/>
+                </svg>
+              </a>
+            </li>
+
+            <li>
+              <a href="https://wa.me/5561985418346?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Gaudereto%20Suplementos%20%F0%9F%91%8B" class="rede" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <svg viewBox="0 0 24 24" fill="#25D366">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+              </a>
+            </li>
+
+            <li>
+              <a href="https://www.facebook.com/SUA_PAGINA" class="rede" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" fill="#1877F2">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </a>
+            </li>
+
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- CATEGORIAS RODAPÉ -->
+      <div class="rodape-links rodape-categorias">
+
+        <div>
+          <h4>Proteínas</h4>
+          <ul>
+            <li><a href="whey.html">Concentrada</a></li>
+            <li><a href="whey.html">Isolada</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Termogênicos</h4>
+          <ul>
+            <li><a href="produtos.html?categoria=termogenicos">RED BURNING</a></li>
+            <li><a href="produtos.html?categoria=termogenicos">OZM Black</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Vestuário e acessórios</h4>
+          <ul>
+            <li><a href="produtos.html?categoria=vestuario">Camisetas</a></li>
+            <li><a href="produtos.html?categoria=vestuario">Shorts</a></li>
+            <li><a href="produtos.html?categoria=acessorios">Mochilas</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="rodape-copy">
+      © 2026 Gaudereto Suplementos. Todos os direitos reservados.
+    </div>
+  </footer>
+
+<script src="IMGS/dados-produtos.js?v=20261206f"></script>
+<script src="IMGS/carrinho.js?v=20261206f"></script>
+<script src="IMGS/conta.js?v=20261206f"></script>
+<script>
+(function () {
+  "use strict";
+
+  var el = function (id) { return document.getElementById(id); };
+
+  var vazioEl = el("checkout-vazio");
+  var conteudoEl = el("checkout-conteudo");
+  var sucessoEl = el("checkout-sucesso");
+  var form = el("checkout-form");
+  var erroEl = el("ck-erro");
+  var topoEl = document.querySelector(".checkout-topo");
+  var paginaEl = document.querySelector("main.checkout-page");
+
+  var emailEl = el("ck-email");
+  var nomeEl = el("ck-nome");
+  var cpfEl = el("ck-cpf");
+  var telefoneEl = el("ck-telefone");
+  var cepEl = el("ck-cep");
+  var enderecoEl = el("ck-endereco");
+  var numeroEl = el("ck-numero");
+  var complementoEl = el("ck-complemento");
+  var bairroEl = el("ck-bairro");
+  var cidadeEl = el("ck-cidade");
+  var ufEl = el("ck-uf");
+
+  var cepStatus = el("ck-cep-status");
+  var freteInfo = el("ck-frete-info");
+  var freteValor = el("ck-frete-valor");
+  var freteLabel = el("ck-frete-label");
+  var freteEl = el("ck-frete");
+
+  var pagamentoEls = document.querySelectorAll('input[name="pagamento"]');
+  var cartaoBox = el("ck-cartao");
+  var cardNumero = el("ck-card-numero");
+  var cardNome = el("ck-card-nome");
+  var cardValidade = el("ck-card-validade");
+  var cardCvv = el("ck-card-cvv");
+  var parcelasEl = el("ck-parcelas");
+  var pagAviso = el("ck-pag-aviso");
+
+  var termosEl = el("ck-termos");
+
+  var cupomForm = el("ck-cupom-form");
+  var cupomInput = el("ck-cupom");
+  var cupomMsg = el("ck-cupom-msg");
+  var itensEl = el("ck-itens");
+  var subtotalEl = el("ck-subtotal");
+  var descontoEl = el("ck-desconto");
+  var descontoPagamentoLinha = el("ck-desconto-pagamento-linha");
+  var descontoPagamentoLabel = el("ck-desconto-pagamento-label");
+  var descontoPagamentoEl = el("ck-desconto-pagamento");
+  var totalEl = el("ck-total");
+  var pixEl = el("ck-pix");
+  var obsEl = el("ck-obs");
+
+  /* ---------- utilitários ---------- */
+  function brl(valor) {
+    return Number(valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  }
+
+  function digitos(valor) {
+    return String(valor || "").replace(/\D/g, "");
+  }
+
+  function formatarCep(valor) {
+    var d = digitos(valor).slice(0, 8);
+    return d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
+  }
+
+  function formatarCpf(valor) {
+    var d = digitos(valor).slice(0, 11);
+    if (d.length > 9) return d.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, "$1.$2.$3-$4");
+    if (d.length > 6) return d.replace(/(\d{3})(\d{3})(\d{1,3})/, "$1.$2.$3");
+    if (d.length > 3) return d.replace(/(\d{3})(\d{1,3})/, "$1.$2");
+    return d;
+  }
+
+  function formatarTelefone(valor) {
+    var d = digitos(valor).slice(0, 11);
+    if (d.length > 10) return d.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
+    if (d.length > 6) return d.replace(/(\d{2})(\d{4})(\d{0,4})/, "($1) $2-$3");
+    if (d.length > 2) return d.replace(/(\d{2})(\d{0,5})/, "($1) $2");
+    return d;
+  }
+
+  function formatarCartao(valor) {
+    return digitos(valor).slice(0, 16).replace(/(\d{4})(?=\d)/g, "$1 ");
+  }
+
+  function formatarValidade(valor) {
+    var d = digitos(valor).slice(0, 4);
+    return d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d;
+  }
+
+  function emailValido(valor) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(valor || "").trim());
+  }
+
+  function primeiroNome(valor) {
+    return String(valor || "").trim().split(/\s+/)[0] || "cliente";
+  }
+
+  /* ---------- carrinho / totais ---------- */
+  function pagamentoSelecionado() {
+    for (var i = 0; i < pagamentoEls.length; i++) {
+      if (pagamentoEls[i].checked) return pagamentoEls[i].value;
+    }
+    return "pix";
+  }
+
+  function descontoPagamento(t) {
+    var metodo = pagamentoSelecionado();
+    return (metodo === "pix" || metodo === "boleto") ? t.total * 0.05 : 0;
+  }
+
+  function totalComPagamento(t) {
+    return Math.max(0, t.total - descontoPagamento(t));
+  }
+
+  function imagem(p) {
+    if (p.imagens && p.imagens.length) return p.imagens[0];
+    if (p.sabores && p.sabores.length && p.sabores[0].imagens && p.sabores[0].imagens.length) {
+      return p.sabores[0].imagens[0];
+    }
+    return "IMGS/logoGS.png";
+  }
+
+  function itemHtml(item) {
+    var p = PRODUTOS[item.id];
+    if (!p) return "";
+    return '<div class="checkout-item">' +
+      '<img src="' + imagem(p) + '" alt="' + p.nome + '" class="checkout-item-img">' +
+      '<div class="checkout-item-info">' +
+        '<h3>' + p.nome + '</h3>' +
+        (item.sabor ? '<span>Sabor: ' + item.sabor + '</span>' : '') +
+        '<small>Qtd: ' + item.qtd + '</small>' +
+      '</div>' +
+      '<strong class="checkout-item-preco">' + brl(p.preco * item.qtd) + '</strong>' +
+    '</div>';
+  }
+
+  function exibir(elemento, visivel) {
+    if (visivel) {
+      elemento.hidden = false;
+      elemento.style.display = "";
+    } else {
+      elemento.hidden = true;
+      elemento.style.display = "none";
+    }
+  }
+
+  function render() {
+    var itens = GSCarrinho.lerItens();
+
+    if (!itens.length) {
+      exibir(vazioEl, true);
+      exibir(conteudoEl, false);
+      return;
+    }
+
+    exibir(vazioEl, false);
+    exibir(conteudoEl, true);
+
+    var t = GSCarrinho.calcular(itens);
+    var metodo = pagamentoSelecionado();
+    var descPag = descontoPagamento(t);
+    var totalFinal = totalComPagamento(t);
+    var onde = t.regiao === "DF" ? "em Brasília - DF" : "na região " + t.regiaoNome;
+    var mostrarRegiao = !!t.cep || t.regiao !== (FRETE.padrao || "DF");
+
+    itensEl.innerHTML = itens.map(itemHtml).join("");
+
+    subtotalEl.textContent = brl(t.totalList);
+    descontoEl.textContent = brl(t.descontoTotal);
+    freteLabel.textContent = "Frete" + (mostrarRegiao ? " (" + t.regiaoNome + ")" : "");
+    freteEl.textContent = t.frete === 0 ? "Grátis" : brl(t.frete);
+
+    if (descPag > 0) {
+      descontoPagamentoLinha.hidden = false;
+      descontoPagamentoLabel.textContent = metodo === "pix" ? "Desconto Pix (5%)" : "Desconto boleto (5%)";
+      descontoPagamentoEl.textContent = "− " + brl(descPag);
+    } else {
+      descontoPagamentoLinha.hidden = true;
+    }
+
+    totalEl.textContent = brl(totalFinal);
+
+    if (metodo === "pix") {
+      pixEl.innerHTML = '<strong>5% de desconto no Pix aplicado.</strong>';
+    } else if (metodo === "boleto") {
+      pixEl.innerHTML = '<strong>5% de desconto no boleto aplicado.</strong>';
+    } else {
+      pixEl.innerHTML = 'ou <strong>' + brl(t.pix) + '</strong> à vista no Pix · até 6x sem juros';
+    }
+
+    freteInfo.textContent = "Entrega " + onde + " em " + t.prazo +
+      ". Frete grátis a partir de " + brl(t.gratisAcima) + ".";
+    freteValor.textContent = t.frete === 0 ? "Grátis" : brl(t.frete);
+
+    if (t.cep) {
+      cepStatus.textContent = "CEP " + formatarCep(t.cep) + " · " + t.regiaoNome + ".";
+    } else {
+      cepStatus.textContent = "Informe o CEP para calcular o frete.";
+    }
+
+    obsEl.textContent = "Frete grátis acima de " + brl(t.gratisAcima) + " · " + t.regiaoNome + ".";
+
+    var cupom = GSCarrinho.lerCupom();
+    if (cupom) {
+      var pct = Math.round(GSCarrinho.CUPONS[cupom.codigo] * 100);
+      cupomMsg.innerHTML = 'Cupom ' + cupom.codigo + ' aplicado (' + pct + '% off). ' +
+        '<button type="button" data-acao="remover-cupom">remover</button>';
+      cupomInput.value = cupom.codigo;
+    } else {
+      cupomMsg.textContent = "";
+    }
+
+    var parcelas = Number(parcelasEl.value) || 1;
+    if (metodo === "cartao") {
+      parcelasEl.options[0].text = "1x de " + brl(totalFinal) + " sem juros";
+      for (var i = 1; i < parcelasEl.options.length; i++) {
+        var n = i + 1;
+        parcelasEl.options[i].text = n + "x de " + brl(totalFinal / n) + " sem juros";
+      }
+      pagAviso.textContent = "Cartão de crédito em até 6x sem juros. Total: " + brl(totalFinal) + ".";
+    } else if (metodo === "boleto") {
+      pagAviso.textContent = "Boleto com 5% de desconto. Total: " + brl(totalFinal) + ". Vencimento em 3 dias úteis.";
+    } else {
+      pagAviso.textContent = "Pix com 5% de desconto. Total: " + brl(totalFinal) + ". Aprovação imediata.";
+    }
+
+    if (parcelas > 1) parcelasEl.value = String(parcelas);
+  }
+
+  /* ---------- pagamento ---------- */
+  function atualizarPagamento() {
+    var metodo = pagamentoSelecionado();
+
+    cartaoBox.hidden = metodo !== "cartao";
+
+    [cardNumero, cardNome, cardValidade, cardCvv].forEach(function (campo) {
+      if (metodo === "cartao") campo.setAttribute("required", "required");
+      else campo.removeAttribute("required");
+    });
+
+    document.querySelectorAll(".checkout-pagamento").forEach(function (label) {
+      var radio = label.querySelector('input[name="pagamento"]');
+      label.classList.toggle("selecionado", !!radio && radio.checked);
+    });
+
+    render();
+  }
+
+  /* ---------- máscaras ---------- */
+  cepEl.addEventListener("input", function () {
+    cepEl.value = formatarCep(cepEl.value);
+    var d = digitos(cepEl.value);
+    if (d.length === 8) {
+      GSCarrinho.salvarCep(d);
+      render();
+    } else {
+      if (GSCarrinho.lerCep()) GSCarrinho.salvarCep("");
+      if (cepStatus) cepStatus.textContent = "Informe o CEP para calcular o frete.";
+      render();
+    }
+  });
+
+  cpfEl.addEventListener("input", function () { cpfEl.value = formatarCpf(cpfEl.value); });
+  telefoneEl.addEventListener("input", function () { telefoneEl.value = formatarTelefone(telefoneEl.value); });
+  cardNumero.addEventListener("input", function () { cardNumero.value = formatarCartao(cardNumero.value); });
+  cardValidade.addEventListener("input", function () { cardValidade.value = formatarValidade(cardValidade.value); });
+  cardCvv.addEventListener("input", function () { cardCvv.value = digitos(cardCvv.value).slice(0, 4); });
+  parcelasEl.addEventListener("change", render);
+
+  /* limpa o erro ao digitar */
+  [emailEl, nomeEl, cpfEl, telefoneEl, cepEl, enderecoEl, numeroEl, bairroEl, cidadeEl, ufEl,
+   cardNumero, cardNome, cardValidade, cardCvv, termosEl].forEach(function (campo) {
+    campo.addEventListener("input", function () {
+      campo.classList.remove("invalido");
+      if (erroEl.textContent) erroEl.textContent = "";
+    });
+    campo.addEventListener("change", function () {
+      campo.classList.remove("invalido");
+    });
+  });
+
+  pagamentoEls.forEach(function (radio) {
+    radio.addEventListener("change", atualizarPagamento);
+  });
+
+  /* ---------- cupom ---------- */
+  cupomForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var codigo = cupomInput.value.trim().toUpperCase();
+    cupomMsg.className = "cart-cupom-msg";
+
+    if (!codigo) {
+      cupomMsg.classList.add("erro");
+      cupomMsg.textContent = "Digite um cupom.";
+      return;
+    }
+    if (!GSCarrinho.CUPONS[codigo]) {
+      cupomMsg.classList.add("erro");
+      cupomMsg.textContent = "Cupom inválido.";
+      return;
+    }
+
+    GSCarrinho.salvarCupom({ codigo: codigo });
+    render();
+  });
+
+  cupomMsg.addEventListener("click", function (e) {
+    var btn = e.target.closest('[data-acao="remover-cupom"]');
+    if (!btn) return;
+    GSCarrinho.salvarCupom(null);
+    render();
+  });
+
+  /* ---------- atualizações do carrinho / região ---------- */
+  document.addEventListener("gs:carrinho", function () {
+    if (!sucessoEl.hidden) return;
+    render();
+  });
+
+  document.addEventListener("gs:regiao", function () {
+    if (sucessoEl.hidden) {
+      if (!GSCarrinho.lerCep()) {
+        cepEl.value = "";
+        cepStatus.textContent = "Informe o CEP para calcular o frete.";
+      }
+      render();
+    }
+  });
+
+  /* ---------- validação ---------- */
+  function validar() {
+    var metodo = pagamentoSelecionado();
+    var checagens = [
+      [emailEl, emailValido(emailEl.value), "e-mail"],
+      [nomeEl, nomeEl.value.trim().length >= 3, "nome completo"],
+      [cpfEl, digitos(cpfEl.value).length === 11, "CPF"],
+      [telefoneEl, digitos(telefoneEl.value).length >= 10, "telefone"],
+      [cepEl, digitos(cepEl.value).length === 8, "CEP"],
+      [enderecoEl, enderecoEl.value.trim().length >= 3, "endereço"],
+      [numeroEl, numeroEl.value.trim().length >= 1, "número"],
+      [bairroEl, bairroEl.value.trim().length >= 2, "bairro"],
+      [cidadeEl, cidadeEl.value.trim().length >= 2, "cidade"],
+      [ufEl, ufEl.value !== "", "estado"]
+    ];
+
+    if (metodo === "cartao") {
+      checagens.push(
+        [cardNumero, digitos(cardNumero.value).length >= 13, "número do cartão"],
+        [cardNome, cardNome.value.trim().length >= 3, "nome no cartão"],
+        [cardValidade, digitos(cardValidade.value).length === 4, "validade do cartão"],
+        [cardCvv, digitos(cardCvv.value).length >= 3, "CVV"]
+      );
+    }
+
+    var erros = [];
+    var primeiro = null;
+
+    checagens.forEach(function (c) {
+      var campo = c[0];
+      var ok = c[1];
+      campo.classList.toggle("invalido", !ok);
+      if (!ok) {
+        erros.push(c[2]);
+        if (!primeiro) primeiro = campo;
+      }
+    });
+
+    if (erros.length) {
+      erroEl.textContent = "Confira os campos: " + erros.join(", ") + ".";
+      if (primeiro) {
+        primeiro.focus({ preventScroll: true });
+        primeiro.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return false;
+    }
+
+    if (!termosEl.checked) {
+      termosEl.classList.add("invalido");
+      erroEl.textContent = "Para finalizar, é preciso aceitar os termos de uso e a política de privacidade.";
+      termosEl.focus({ preventScroll: true });
+      termosEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      return false;
+    }
+
+    erroEl.textContent = "";
+    return true;
+  }
+
+  termosEl.addEventListener("change", function () {
+    termosEl.classList.remove("invalido");
+    if (erroEl.textContent) erroEl.textContent = "";
+  });
+
+  /* ---------- finalização ---------- */
+  function codigoPix(numero) {
+    var id = digitos(numero);
+    return "00020126580014BR.GOV.BCB.PIX0136gs-" + id +
+      "5204000053039865802BR5913GAUDERETO6008BRASILIA62070503***6304" + id;
+  }
+
+  function linhaBoleto(numero) {
+    var n = digitos(numero).padStart(6, "0");
+    return "34191.79001 01043.510047 91020.150008 5 " + n;
+  }
+
+  function mostrarSucesso(pedido, itens) {
+    exibir(conteudoEl, false);
+    exibir(vazioEl, false);
+    exibir(sucessoEl, true);
+
+    // esconde o cabeçalho da etapa de compra: o pedido já foi concluído
+    if (topoEl) exibir(topoEl, false);
+    if (paginaEl) paginaEl.classList.add("checkout-page--sucesso");
+
+    el("ck-sucesso-nome").textContent = primeiroNome(pedido.cliente.nome);
+    el("ck-sucesso-numero").textContent = pedido.numero;
+    el("ck-sucesso-total").textContent = brl(pedido.totalPago);
+
+    el("ck-sucesso-itens").innerHTML = itens.map(function (item) {
+      var p = PRODUTOS[item.id];
+      if (!p) return "";
+      return '<li><span>' + item.qtd + 'x ' + p.nome +
+        (item.sabor ? ' <em>(' + item.sabor + ')</em>' : '') + '</span>' +
+        '<strong>' + brl(p.preco * item.qtd) + '</strong></li>';
+    }).join("");
+
+    el("ck-sucesso-entrega").textContent = "Entrega para " + pedido.endereco.cidade + " - " +
+      pedido.endereco.uf + " · previsão de " + pedido.endereco.prazo + ".";
+
+    var box = el("ck-sucesso-pagamento");
+
+    if (pedido.pagamento === "pix") {
+      var codigo = codigoPix(pedido.numero);
+      box.innerHTML =
+        '<h3>Pague com Pix para confirmar</h3>' +
+        '<p>Copie o código abaixo e pague no app do seu banco. A aprovação é imediata.</p>' +
+        '<div class="checkout-codigo"><code>' + codigo + '</code>' +
+        '<button type="button" data-copiar="' + codigo + '">COPIAR</button></div>' +
+        '<small>Pagamento simulado — nenhum valor será cobrado.</small>';
+    } else if (pedido.pagamento === "boleto") {
+      var linha = linhaBoleto(pedido.numero);
+      box.innerHTML =
+        '<h3>Boleto bancário gerado</h3>' +
+        '<p>Vencimento em 3 dias úteis. Pague em qualquer banco ou lotérica.</p>' +
+        '<div class="checkout-codigo"><code>' + linha + '</code>' +
+        '<button type="button" data-copiar="' + linha + '">COPIAR</button></div>' +
+        '<small>Pagamento simulado — nenhum valor será cobrado.</small>';
+    } else {
+      var parcelas = Number(pedido.parcelas) || 1;
+      box.innerHTML =
+        '<h3>Pagamento aprovado!</h3>' +
+        '<p>Cartão de crédito em ' + parcelas + 'x de ' + brl(pedido.totalPago / parcelas) + ' sem juros.</p>' +
+        '<small>Pagamento simulado — nenhum valor será cobrado.</small>';
+    }
+
+    // rola até a confirmação, descontando o cabeçalho fixo
+    var headerEl = document.querySelector("header");
+    requestAnimationFrame(function () {
+      var alturaHeader = headerEl ? headerEl.getBoundingClientRect().height : 0;
+      var alvo = sucessoEl.getBoundingClientRect().top + window.pageYOffset - alturaHeader - 16;
+      window.scrollTo({ top: Math.max(0, alvo), behavior: "smooth" });
+    });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    if (!validar()) return;
+
+    var itens = GSCarrinho.lerItens();
+    if (!itens.length) {
+      render();
+      return;
+    }
+
+    var t = GSCarrinho.calcular(itens);
+    var metodo = pagamentoSelecionado();
+    var descPag = descontoPagamento(t);
+    var totalFinal = totalComPagamento(t);
+    var numero = "GS" + String(Date.now()).slice(-6);
+    var parcelas = metodo === "cartao" ? (Number(parcelasEl.value) || 1) : 1;
+    var arred = function (v) { return Math.round(Number(v || 0) * 100) / 100; };
+
+    var pedido = {
+      numero: numero,
+      data: new Date().toISOString(),
+      status: metodo === "cartao" ? "pago" : "aguardando pagamento",
+      cliente: {
+        nome: nomeEl.value.trim(),
+        email: emailEl.value.trim(),
+        cpf: digitos(cpfEl.value),
+        telefone: digitos(telefoneEl.value)
+      },
+      endereco: {
+        cep: digitos(cepEl.value),
+        logradouro: enderecoEl.value.trim(),
+        numero: numeroEl.value.trim(),
+        complemento: complementoEl.value.trim(),
+        bairro: bairroEl.value.trim(),
+        cidade: cidadeEl.value.trim(),
+        uf: ufEl.value,
+        regiao: t.regiao,
+        regiaoNome: t.regiaoNome,
+        prazo: t.prazo
+      },
+      itens: itens.map(function (i) {
+        return {
+          id: i.id,
+          nome: PRODUTOS[i.id].nome,
+          sabor: i.sabor,
+          qtd: i.qtd,
+          preco: PRODUTOS[i.id].preco
+        };
+      }),
+      subtotal: arred(t.totalList),
+      desconto: arred(t.descontoTotal),
+      frete: arred(t.frete),
+      total: arred(t.total),
+      descontoPagamento: arred(descPag),
+      totalPago: arred(totalFinal),
+      cupom: t.cupom ? t.cupom.codigo : null,
+      pagamento: metodo,
+      parcelas: parcelas
+    };
+
+    try {
+      localStorage.setItem("gs_ultimo_pedido", JSON.stringify(pedido));
+      var lista = [];
+      try { lista = JSON.parse(localStorage.getItem("gs_pedidos") || "[]"); } catch (e2) {}
+      if (!Array.isArray(lista)) lista = [];
+      lista.push(pedido);
+      localStorage.setItem("gs_pedidos", JSON.stringify(lista.slice(-20)));
+    } catch (e) {}
+
+    GSCarrinho.limpar();
+    GSCarrinho.fechar();
+    mostrarSucesso(pedido, itens);
+  });
+
+  /* ---------- copiar código ---------- */
+  function copiar(texto, botao) {
+    function sucesso() {
+      var original = botao.textContent;
+      botao.textContent = "COPIADO!";
+      setTimeout(function () { botao.textContent = original; }, 2000);
+    }
+    function fallback() {
+      var area = document.createElement("textarea");
+      area.value = texto;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); sucesso(); } catch (e) {}
+      document.body.removeChild(area);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(sucesso, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  sucessoEl.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-copiar]");
+    if (!btn) return;
+    copiar(btn.getAttribute("data-copiar"), btn);
+  });
+
+  /* ---------- pré-preenchimento ---------- */
+  function preencher() {
+    var usuario = null;
+    var ultimo = null;
+    try { usuario = JSON.parse(localStorage.getItem("gs_usuario") || "null"); } catch (e) {}
+    try { ultimo = JSON.parse(localStorage.getItem("gs_ultimo_pedido") || "null"); } catch (e) {}
+
+    if (ultimo && ultimo.cliente) {
+      var c = ultimo.cliente;
+      var end = ultimo.endereco || {};
+      nomeEl.value = c.nome || "";
+      emailEl.value = c.email || "";
+      cpfEl.value = formatarCpf(c.cpf || "");
+      telefoneEl.value = formatarTelefone(c.telefone || "");
+      if (end.cep) {
+        cepEl.value = formatarCep(end.cep);
+        if (digitos(end.cep).length === 8) GSCarrinho.salvarCep(digitos(end.cep));
+      }
+      enderecoEl.value = end.logradouro || "";
+      numeroEl.value = end.numero || "";
+      complementoEl.value = end.complemento || "";
+      bairroEl.value = end.bairro || "";
+      cidadeEl.value = end.cidade || "";
+      ufEl.value = end.uf || "";
+    } else if (usuario) {
+      nomeEl.value = usuario.nome || "";
+      emailEl.value = usuario.email || "";
+    }
+
+    var cepSalvo = GSCarrinho.lerCep();
+    if (cepSalvo && !cepEl.value) cepEl.value = formatarCep(cepSalvo);
+  }
+
+  /* ---------- inicialização ---------- */
+  preencher();
+  atualizarPagamento();
+  render();
+})();
+</script>
+
+</body>
+</html>

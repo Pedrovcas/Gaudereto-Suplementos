@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produto | Gaudereto Suplementos</title>
+
+  <link rel="icon" type="image/png" href="IMGS/logoGS.png">
+  <link rel="stylesheet" href="IMGS/style.css?v=20261206f">
+  <link rel="stylesheet" href="produtos.css?v=20261206f">
+  <style>
+/* =====================================================
+   PÁGINA DO PRODUTO  (usado só em produto.html)
+   Vem depois do style.css e reaproveita: .prod-seta,
+   .estrelas, .pagamentos e .pag
+   ===================================================== */
+
+.pp {
+  max-width: 1400px;
+  margin: 40px auto 60px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+/* sem a coluna de destaques: só galeria e compra */
+.pp.sem-destaques {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+/* ===== coluna da esquerda: destaques ===== */
+.pp-beneficios h2 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 28px;
+}
+
+.pp-beneficios li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+  font-size: 15px;
+}
+
+.pp-icone {
+  display: flex;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  color: #C1272D;
+}
+
+.pp-icone svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ===== coluna do meio: galeria ===== */
+.pp-imagem {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-radius: 6px;
+}
+
+.pp-imagem > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+}
+
+.pp-thumbs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pp-thumb {
+  width: 66px;
+  height: 66px;
+  padding: 4px;
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color .2s;
+}
+
+.pp-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pp-thumb:hover { border-color: #ccc; }
+.pp-thumb.ativo { border-color: #C1272D; }
+
+/* ===== coluna da direita: compra ===== */
+.pp-badge {
+  display: inline-block;
+  background: #C1272D;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+.pp-ref {
+  margin: 12px 0 6px;
+  font-size: 12px;
+  color: #777;
+}
+
+.pp-nome {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.pp-nota {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.pp-nota .estrelas {
+  margin: 0;
+  font-size: 18px;
+}
+
+.pp-preco-antigo {
+  font-size: 14px;
+  color: #777;
+  text-decoration: line-through;
+}
+
+.pp-preco {
+  font-size: 34px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.pp-parcela {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 26px;
+}
+
+/* quantidade */
+.pp-qtd {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.pp-qtd-ctrl {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.pp-qtd-ctrl button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.pp-qtd-ctrl button:hover { background: #f0f0f0; }
+
+.pp-qtd-ctrl input {
+  width: 48px;
+  border: none;
+  text-align: center;
+  font-size: 15px;
+  background: #fff;
+  outline: none;
+}
+
+/* botão de compra */
+.pp-comprar {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 4px;
+  background: #C1272D;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: background .3s;
+}
+
+.pp-comprar:hover { background: #991d22; }
+
+.pp-msg {
+  min-height: 22px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #2e7d32;
+}
+
+.pp-msg a {
+  color: #C1272D;
+  text-decoration: underline;
+}
+
+/* frete */
+.pp-frete {
+  margin-top: 18px;
+}
+
+.pp-frete label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.pp-frete-campo {
+  display: flex;
+  background: #f1f1f1;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.pp-frete-campo input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  outline: none;
+}
+
+.pp-frete-campo button {
+  padding: 0 18px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pp-frete-campo button:hover { background: #e6e6e6; }
+
+.pp-frete-resultado {
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #2e7d32;
+}
+
+.pp-frete-resultado.erro { color: #C1272D; }
+
+/* política de frete (abre e fecha) */
+.pp-politica {
+  margin-top: 18px;
+  padding: 14px 0;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+.pp-politica summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #C1272D;
+}
+
+.pp-politica p {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* formas de pagamento */
+.pp-pagamento {
+  margin-top: 24px;
+}
+
+.pp-pagamento h3 {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ===== escolha de sabor ===== */
+.pp-sabor-bloco {
+  margin-bottom: 22px;
+}
+
+.pp-sabor-label {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.pp-sabores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pp-sabor {
+  padding: 8px 16px;
+  border: 1.5px solid #bbb;
+  border-radius: 20px;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+
+.pp-sabor:hover { border-color: #141314; }
+
+.pp-sabor.ativo {
+  border-color: #C1272D;
+  color: #C1272D;
+  font-weight: 700;
+}
+
+/* esconde elementos (setas e miniaturas quando só há 1 foto) */
+.pp-oculto { display: none !important; }
+
+/* lista de detalhes do produto */
+.pp-lista {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 18px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.pp-lista dt { color: #777; }
+.pp-lista dd { color: #141314; font-weight: 500; }
+
+/* duas listas que abrem e fecham, uma embaixo da outra */
+.pp-politica + .pp-politica {
+  margin-top: 0;
+  border-top: none;
+}
+
+/* produto não encontrado */
+.pp-vazio {
+  display: block;
+  max-width: 500px;
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.pp-vazio p {
+  margin-bottom: 20px;
+  font-size: 18px;
+}
+
+/* ===== telas menores ===== */
+@media (max-width: 1100px) {
+  .pp {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 36px;
+  }
+  .pp-galeria { order: 1; }
+  .pp-info { order: 2; }
+  .pp-beneficios { order: 3; grid-column: 1 / -1; }
+}
+
+@media (max-width: 700px) {
+  .pp {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .pp.sem-destaques { grid-template-columns: 1fr; }
+  .pp-imagem .prod-seta-esq { left: 6px; }
+  .pp-imagem .prod-seta-dir { right: 6px; }
+  .pp-nome { font-size: 22px; }
+  .pp-preco { font-size: 30px; }
+}
+
+  </style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <header>
+
+    <!-- Barra superior -->
+    <div class="top-bar">
+      <p>PARCELAMENTO EM 6X SEM JUROS</p>
+    </div>
+
+    <!-- Cabeçalho -->
+    <div class="header-main">
+
+      <div class="logo">
+        <a href="index.html">
+          <img src="IMGS/logoGS.png" alt="Gaudereto Suplementos">
+        </a>
+      </div>
+
+      <form class="search-box" role="search" action="produtos.html" method="get">
+        <input type="text" name="busca" placeholder="O que você está procurando?" aria-label="Buscar produto">
+        <button type="submit" aria-label="Pesquisar">🔍</button>
+      </form>
+
+      <div class="header-icons">
+
+        <a href="#">Rastrear Pedido</a>
+
+        <a href="login.html">Login</a>
+
+        <a href="#">❤</a>
+
+        <a href="carrinho.html">🛒</a>
+
+      </div>
+
+    </div>
+
+    <!-- Menu -->
+    <nav class="menu">
+      <ul>
+        <li class="menu-produtos">
+          <a href="produtos.html">TODOS OS PRODUTOS</a>
+          <div class="mega-menu">
+            <div class="mega-menu-inner">
+              <div class="mega-col">
+                <h4>Categorias</h4>
+                <a href="whey.html">Whey Protein</a>
+                <a href="creatina.html">Creatinas</a>
+                <a href="pre-treino.html">Pré-Treinos</a>
+                <a href="barrinha.html">Barrinhas de Proteína</a>
+                <a href="produtos.html?filtro=kit">Kits Promocionais</a>
+                <a href="produtos.html?filtro=termogenico">Termogênicos</a>
+              </div>
+              <div class="mega-col">
+                <h4>Mais vendidos</h4>
+                <a href="produto.html?id=whey-absolut-900g">Whey Protein Absolut 900g</a>
+                <a href="produto.html?id=whey-pro-1kg">Whey Protein Pro 1kg</a>
+                <a href="produto.html?id=creatina-max-300g">Creatina Max 300g</a>
+                <a href="produto.html?id=pre-treino-gel-300g">Pré-treino Gel 300g</a>
+                <a href="produto.html?id=termogenico-black-skull-100">Termogênico Black Skull</a>
+              </div>
+              <div class="mega-col mega-destaque">
+                <h4>Ofertas</h4>
+                <p class="mega-oferta">Frete grátis acima de R$ 250,00 para Brasília - DF e região. Aproveite os kits com desconto.</p>
+                <a class="mega-btn" href="produtos.html">Ver todos os produtos</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a href="whey.html">WHEY PROTEIN</a></li>
+        <li><a href="creatina.html">CREATINA</a></li>
+        <li><a href="pre-treino.html">PRÉ-TREINO</a></li>
+        <li><a href="barrinha.html">BARRINHAS</a></li>
+        <li><a href="objetivos.html">OBJETIVOS</a></li>
+      </ul>
+    </nav>
+
+    <!-- Barra vermelha -->
+
+    <div class="announce-bar">
+
+      <h3><span>🚚 Frete grátis em compras acima de R$ 250,00</span></h3>
+
+      <select class="region-select" aria-label="Região de entrega">
+        <option value="DF">Brasília - DF</option>
+        <option value="CO">Centro-Oeste</option>
+        <option value="SE">Sudeste</option>
+        <option value="SUL">Sul</option>
+        <option value="NE">Nordeste</option>
+        <option value="NORTE">Norte</option>
+      </select>
+
+    </div>
+
+  </header>
+
+  <!-- O conteúdo do produto é montado pelo script no final desta página -->
+  <main id="produto" class="pp"></main>
+
+  <footer class="rodape">
+      <div class="rodape-container">
+  
+        <!-- NEWSLETTER -->
+        <div class="rodape-newsletter">
+          <h3 class="newsletter-titulo">Não perca as novidades</h3>
+  
+          <form class="newsletter-form" onsubmit="event.preventDefault(); this.reset();">
+            <input type="email" placeholder="E-mail" aria-label="Seu e-mail" required>
+            <button type="submit" class="newsletter-btn">ASSINAR NEWSLETTER</button>
+  
+            <label class="newsletter-termos">
+              <input type="checkbox" required>
+              <span>Eu li e concordo com os termos de uso.</span>
+            </label>
+          </form>
+        </div>
+  
+        <!-- LINKS -->
+        <div class="rodape-links">
+          <div class="rodape-marca">
+            <img src="IMGS/logoGS.png" alt="Gaudereto Suplementos" class="rodape-logo">
+            <p>Suplementos e acessórios com entrega em todo o Brasil.</p>
+          </div>
+  
+          <div>
+            <h4>Atendimento</h4>
+            <ul>
+              <li><a href="#">Rastrear meu pedido</a></li>
+              <li><a href="#">Problemas com meu pedido?</a></li>
+              <li><a href="#">Perguntas frequentes (FAQ)</a></li>
+              <li><a href="consultoria.html">Consultoria</a></li>
+            </ul>
+          </div>
+  
+          <div>
+            <h4>Institucional</h4>
+            <ul>
+              <li><a href="#">Sobre a Gaudereto</a></li>
+              <li><a href="#">Contato</a></li>
+              <li><a href="#">Trabalhe conosco</a></li>
+            </ul>
+          </div>
+  
+          <div>
+            <h4>Políticas</h4>
+            <ul>
+              <li><a href="politica-de-frete.html">Política de frete</a></li>
+              <li><a href="#">Política de privacidade</a></li>
+              <li><a href="#">Termos e condições</a></li>
+              <li><a href="#">Troca e devolução</a></li>
+            </ul>
+          </div>
+        </div>
+  
+        <!-- PAGAMENTO, ENTREGA, SEGURANÇA, REDES -->
+        <div class="rodape-info">
+  
+          <div>
+            <h4>Formas de pagamento</h4>
+            <div class="pagamentos">
+  
+              <span class="pag pag-visa" title="Visa">VISA</span>
+  
+              <span class="pag" title="Mastercard">
+                <svg viewBox="0 0 32 20" class="pag-mc">
+                  <circle cx="11" cy="10" r="8" fill="#EB001B"/>
+                  <circle cx="21" cy="10" r="8" fill="#F79E1B"/>
+                  <path d="M16 3.755 A8 8 0 0 1 16 16.245 A8 8 0 0 1 16 3.755Z" fill="#FF5F00"/>
+                </svg>
+              </span>
+  
+              <span class="pag pag-elo" title="Elo">elo</span>
+  
+              <span class="pag pag-pix" title="Pix">
+                <svg viewBox="0 0 22 22">
+                  <rect x="5" y="5" width="12" height="12" rx="2.5" transform="rotate(45 11 11)" fill="#32BCAD"/>
+                </svg>
+                pix
+              </span>
+  
+              <span class="pag pag-amex" title="American Express">AMEX</span>
+  
+            </div>
+          </div>
+  
+          <div>
+            <h4>Entrega</h4>
+            <p class="rodape-texto">Entregamos em todo o Brasil.</p>
+          </div>
+  
+          <div>
+            <h4>Segurança</h4>
+            <div class="seguranca">
+              <svg viewBox="0 0 24 24"><path d="M12 2 L20 6 V12 C20 17 16.5 21 12 22 C7.5 21 4 17 4 12 V6 Z"/><polyline points="8.5 12 11 14.5 15.5 9.5"/></svg>
+              <span>Compra 100% segura</span>
+            </div>
+          </div>
+  
+          <div>
+            <h4>Redes sociais</h4>
+            <ul class="redes">
+  
+              <li>
+                <a href="https://www.instagram.com/gaudereto_suplementos" class="rede" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="url(#grad-instagram)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <defs>
+                      <linearGradient id="grad-instagram" x1="0" y1="1" x2="1" y2="0">
+                        <stop offset="0" stop-color="#FEDA75"/>
+                        <stop offset="0.4" stop-color="#FA7E1E"/>
+                        <stop offset="0.7" stop-color="#D62976"/>
+                        <stop offset="1" stop-color="#4F5BD5"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="0.8" fill="url(#grad-instagram)"/>
+                  </svg>
+                </a>
+              </li>
+  
+              <li>
+                <a href="https://wa.me/5561985418346?text=Ol%C3%A1%2C%20vim%20pelo%20site%20Gaudereto%20Suplementos%20%F0%9F%91%8B" class="rede" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                  <svg viewBox="0 0 24 24" fill="#25D366">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                  </svg>
+                </a>
+              </li>
+  
+              <li>
+                <a href="https://www.facebook.com/SUA_PAGINA" class="rede" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" fill="#1877F2">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                  </svg>
+                </a>
+              </li>
+  
+            </ul>
+          </div>
+  
+        </div>
+  
+        <!-- CATEGORIAS -->
+        <div class="rodape-links rodape-categorias">
+  
+          <div>
+            <h4>Proteínas</h4>
+            <ul>
+              <li><a href="whey.html">Concentrada</a></li>
+              <li><a href="whey.html">Isolada</a></li>
+            </ul>
+          </div>
+  
+          <div>
+            <h4>Termogênicos</h4>
+            <ul>
+              <li><a href="produtos.html?categoria=termogenicos">RED BURNING</a></li>
+              <li><a href="produtos.html?categoria=termogenicos">OZM Black</a></li>
+            </ul>
+          </div>
+  
+          <div>
+            <h4>Vestuário e acessórios</h4>
+            <ul>
+              <li><a href="produtos.html?categoria=vestuario">Camisetas</a></li>
+              <li><a href="produtos.html?categoria=vestuario">Shorts</a></li>
+              <li><a href="produtos.html?categoria=acessorios">Mochilas</a></li>
+            </ul>
+          </div>
+  
+        </div>
+  
+      </div>
+  
+      <div class="rodape-copy">
+        © 2026 Gaudereto Suplementos. Todos os direitos reservados.
+      </div>
+    </footer>
+
+  <script src="IMGS/dados-produtos.js?v=20261206f"></script>
+  <script src="IMGS/carrinho.js?v=20261206f"></script>
+  <script>
+/* =====================================================
+   PÁGINA DO PRODUTO  -  produto.html?id=NOME-DO-PRODUTO
+   ===================================================== */
+
+/* ----- FRETE e PRODUTOS carregados de IMGS/dados-produtos.js ----- */
+
+/* ----- Ícones dos destaques (desenhados com SVG) ----- */
+const ICONES = {
+  check: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>',
+  star:  '<svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14.5 18.5 22 12 18 5.5 22 7.5 14.5 2 9.5 9 9"/></svg>',
+  bolt:  '<svg viewBox="0 0 24 24"><polygon points="13 2 4 14 11 14 10 22 20 9 13 9"/></svg>',
+  ban:   '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="5" y1="5" x2="19" y2="19"/></svg>'
+};
+
+const SETA_ESQ = '<svg viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></svg>';
+const SETA_DIR = '<svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>';
+
+/* ----- Funções auxiliares ----- */
+function brl(valor) {
+  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function adicionarAoCarrinho(id, sabor, qtd) {
+  let carrinho = [];
+  try { carrinho = JSON.parse(localStorage.getItem('gs_carrinho')) || []; } catch (e) {}
+  const item = carrinho.find(function (i) { return i.id === id && i.sabor === sabor; });
+  if (item) { item.qtd += qtd; } else { carrinho.push({ id: id, sabor: sabor, qtd: qtd }); }
+  try { localStorage.setItem('gs_carrinho', JSON.stringify(carrinho)); } catch (e) {}
+  return carrinho.reduce(function (total, i) { return total + i.qtd; }, 0);
+}
+
+
+/* ----- Monta a página ----- */
+(function () {
+  const raiz = document.getElementById('produto');
+  const id = new URLSearchParams(location.search).get('id');
+  const p = PRODUTOS[id];
+
+  if (!p) {
+    raiz.classList.add('pp-vazio');
+    raiz.innerHTML = '<p>Produto não encontrado.</p><a href="index.html" class="produto-btn">VOLTAR PARA A LOJA</a>';
+    return;
+  }
+
+  document.title = p.nome + ' | Gaudereto Suplementos';
+
+  const desconto = p.precoAntigo ? Math.floor(((p.precoAntigo - p.preco) / p.precoAntigo) * 100 + 0.0001) : 0;
+  const valorParcela = p.preco / p.parcelas;
+  const temDestaques = p.destaques && p.destaques.length > 0;
+  const temSabores = p.sabores && p.sabores.length > 0;
+  const variosSabores = temSabores && p.sabores.length > 1;
+  let saborAtual = 0;
+
+  raiz.classList.toggle('sem-destaques', !temDestaques);
+
+  /* linhas da tabela "Detalhes do produto" */
+  const detalhes = [];
+  if (p.marca) detalhes.push(['Marca', p.marca]);
+  if (p.peso) detalhes.push(['Peso / quantidade', p.peso]);
+  if (temSabores) detalhes.push(['Sabor', '<span id="pp-det-sabor">' + p.sabores[0].nome + '</span>']);
+  detalhes.push(['Código', p.ref]);
+
+  raiz.innerHTML = `
+
+    ${temDestaques ? '<section class="pp-beneficios"><h2>Destaques do produto</h2><ul>' + p.destaques.map(function (d) {
+      return '<li><span class="pp-icone">' + ICONES[d.icone] + '</span><span>' + d.texto + '</span></li>';
+    }).join('') + '</ul></section>' : ''}
+
+    <section class="pp-galeria">
+      <div class="pp-imagem">
+        <button type="button" class="prod-seta prod-seta-esq" id="pp-anterior" aria-label="Imagem anterior">${SETA_ESQ}</button>
+        <img id="pp-principal" src="" alt="${p.nome}">
+        <button type="button" class="prod-seta prod-seta-dir" id="pp-proxima" aria-label="Próxima imagem">${SETA_DIR}</button>
+      </div>
+      <div class="pp-thumbs" id="pp-thumbs"></div>
+    </section>
+
+    <section class="pp-info">
+
+      <div class="pp-badges">
+        ${desconto > 0 ? '<span class="pp-badge">' + desconto + '% OFF</span>' : ''}
+      </div>
+
+      <p class="pp-ref">Ref: ${p.ref}</p>
+      <h1 class="pp-nome">${p.nome}</h1>
+
+      <div class="pp-nota">
+        <div class="estrelas" style="--nota: ${p.nota}" aria-label="Nota ${String(p.nota).replace('.', ',')} de 5"></div>
+      </div>
+
+      ${p.precoAntigo ? '<p class="pp-preco-antigo">' + brl(p.precoAntigo) + '</p>' : ''}
+      <p class="pp-preco">${brl(p.preco)}</p>
+      ${p.parcelas ? '<p class="pp-parcela">ou ' + p.parcelas + 'x de ' + brl(valorParcela) + (p.semJuros === false ? '' : ' sem juros') + '</p>' : ''}
+
+      ${temSabores ? '<div class="pp-sabor-bloco"><p class="pp-sabor-label">Sabor: <strong id="pp-sabor-nome">' + p.sabores[0].nome + '</strong></p>' +
+        (variosSabores ? '<div class="pp-sabores" id="pp-sabores">' + p.sabores.map(function (s, i) {
+          return '<button type="button" class="pp-sabor' + (i === 0 ? ' ativo' : '') + '" data-i="' + i + '">' + s.nome + '</button>';
+        }).join('') + '</div>' : '') + '</div>' : ''}
+
+      <div class="pp-qtd">
+        <span>Quantidade</span>
+        <div class="pp-qtd-ctrl">
+          <button type="button" id="pp-menos" aria-label="Diminuir">&minus;</button>
+          <input type="text" id="pp-qtd" value="1" inputmode="numeric" aria-label="Quantidade" readonly>
+          <button type="button" id="pp-mais" aria-label="Aumentar">+</button>
+        </div>
+      </div>
+
+      <button type="button" class="pp-comprar" id="pp-comprar">ADICIONAR AO CARRINHO</button>
+      <p class="pp-msg" id="pp-msg" role="status"></p>
+
+      <form class="pp-frete" id="pp-frete-form">
+        <label for="pp-cep">Calcular o frete</label>
+        <div class="pp-frete-campo">
+          <input type="text" id="pp-cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code">
+          <button type="submit">Calcular</button>
+        </div>
+        <p class="pp-frete-resultado" id="pp-frete-resultado" role="status"></p>
+      </form>
+
+      <details class="pp-politica">
+        <summary>Detalhes do produto</summary>
+        ${p.descricao ? '<p>' + p.descricao + '</p>' : ''}
+        <dl class="pp-lista">
+          ${detalhes.map(function (d) { return '<dt>' + d[0] + '</dt><dd>' + d[1] + '</dd>'; }).join('')}
+        </dl>
+      </details>
+
+      <details class="pp-politica">
+        <summary>Política de frete grátis</summary>
+        <p>Entregamos em todo o Brasil, com frete grátis e prazos que variam por região. Informe seu CEP acima para ver o valor e o prazo da sua região.</p>
+      </details>
+
+      <div class="pp-pagamento">
+        <h3>Formas de pagamento</h3>
+        <div class="pagamentos">
+          <span class="pag pag-visa" title="Visa">VISA</span>
+          <span class="pag" title="Mastercard">
+            <svg viewBox="0 0 32 20" class="pag-mc">
+              <circle cx="11" cy="10" r="8" fill="#EB001B"/>
+              <circle cx="21" cy="10" r="8" fill="#F79E1B"/>
+              <path d="M16 3.755 A8 8 0 0 1 16 16.245 A8 8 0 0 1 16 3.755Z" fill="#FF5F00"/>
+            </svg>
+          </span>
+          <span class="pag pag-elo" title="Elo">elo</span>
+          <span class="pag pag-pix" title="Pix">
+            <svg viewBox="0 0 22 22"><rect x="5" y="5" width="12" height="12" rx="2.5" transform="rotate(45 11 11)" fill="#32BCAD"/></svg>
+            pix
+          </span>
+        </div>
+      </div>
+
+    </section>
+  `;
+
+  /* ----- Galeria (as fotos mudam conforme o sabor) ----- */
+  const principal = document.getElementById('pp-principal');
+  const anterior = document.getElementById('pp-anterior');
+  const proxima = document.getElementById('pp-proxima');
+  const caixaThumbs = document.getElementById('pp-thumbs');
+  let imagens = [];
+  let atual = 0;
+
+  function imagensDoSabor() {
+    const base = (temSabores && p.sabores[saborAtual].imagens) ? p.sabores[saborAtual].imagens : (p.imagens || []);
+    return base.concat(p.imagensComuns || []);
+  }
+
+  function mostrar(i) {
+    atual = (i + imagens.length) % imagens.length;
+    principal.src = imagens[atual];
+    caixaThumbs.querySelectorAll('.pp-thumb').forEach(function (t, n) {
+      t.classList.toggle('ativo', n === atual);
+    });
+  }
+
+  function montarGaleria() {
+    imagens = imagensDoSabor();
+    const varias = imagens.length > 1;
+    anterior.classList.toggle('pp-oculto', !varias);
+    proxima.classList.toggle('pp-oculto', !varias);
+    caixaThumbs.classList.toggle('pp-oculto', !varias);
+    caixaThumbs.innerHTML = varias ? imagens.map(function (src, i) {
+      return '<button type="button" class="pp-thumb" data-i="' + i + '" aria-label="Ver imagem ' + (i + 1) + '"><img src="' + src + '" alt=""></button>';
+    }).join('') : '';
+    caixaThumbs.querySelectorAll('.pp-thumb').forEach(function (t) {
+      t.addEventListener('click', function () { mostrar(Number(t.dataset.i)); });
+    });
+    mostrar(0);
+  }
+
+  anterior.addEventListener('click', function () { mostrar(atual - 1); });
+  proxima.addEventListener('click', function () { mostrar(atual + 1); });
+  montarGaleria();
+
+  /* ----- Escolha do sabor ----- */
+  const caixaSabores = document.getElementById('pp-sabores');
+  if (caixaSabores) {
+    caixaSabores.querySelectorAll('.pp-sabor').forEach(function (botao) {
+      botao.addEventListener('click', function () {
+        saborAtual = Number(botao.dataset.i);
+        caixaSabores.querySelectorAll('.pp-sabor').forEach(function (b) { b.classList.toggle('ativo', b === botao); });
+        document.getElementById('pp-sabor-nome').textContent = p.sabores[saborAtual].nome;
+        const det = document.getElementById('pp-det-sabor');
+        if (det) det.textContent = p.sabores[saborAtual].nome;
+        document.getElementById('pp-msg').textContent = '';
+        montarGaleria();
+      });
+    });
+  }
+
+  /* ----- Quantidade ----- */
+  const campoQtd = document.getElementById('pp-qtd');
+  const MAX_QTD = 10;
+
+  document.getElementById('pp-menos').addEventListener('click', function () {
+    campoQtd.value = Math.max(1, Number(campoQtd.value) - 1);
+  });
+  document.getElementById('pp-mais').addEventListener('click', function () {
+    campoQtd.value = Math.min(MAX_QTD, Number(campoQtd.value) + 1);
+  });
+
+  /* ----- Adicionar ao carrinho (abre a gaveta lateral) ----- */
+  document.getElementById('pp-comprar').addEventListener('click', function () {
+    const qtd = Number(campoQtd.value);
+    const sabor = temSabores ? p.sabores[saborAtual].nome : null;
+    const msg = document.getElementById('pp-msg');
+
+    if (window.GSCarrinho) {
+      window.GSCarrinho.adicionar(id, sabor, qtd);
+      msg.textContent = '';
+      return;
+    }
+
+    /* reserva: se a gaveta não carregar, mantém o comportamento antigo */
+    const total = adicionarAoCarrinho(id, sabor, qtd);
+    msg.innerHTML =
+      '✔ ' + qtd + 'x' + (sabor ? ' (' + sabor + ')' : '') + ' adicionado ao carrinho (' + total + (total === 1 ? ' item' : ' itens') + '). ' +
+      '<a href="carrinho.html">Ver carrinho</a>';
+  });
+
+  /* ----- Frete ----- */
+  const campoCep = document.getElementById('pp-cep');
+  const resultado = document.getElementById('pp-frete-resultado');
+
+  document.addEventListener('gs:regiao', function () {
+    resultado.className = 'pp-frete-resultado';
+    resultado.textContent = '';
+  });
+
+  campoCep.addEventListener('input', function () {
+    const d = campoCep.value.replace(/\D/g, '').slice(0, 8);
+    campoCep.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+  });
+
+  document.getElementById('pp-frete-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const cep = campoCep.value.replace(/\D/g, '');
+    resultado.className = 'pp-frete-resultado';
+
+    if (cep.length !== 8) {
+      resultado.classList.add('erro');
+      resultado.textContent = 'Digite um CEP com 8 números.';
+      return;
+    }
+
+    const regiao = GSCarrinho.regiaoDoCep(cep);
+    const dados = GSCarrinho.dadosRegiao(regiao);
+    const valor = Number(dados.valor) || 15;
+    const prazo = dados.prazo || '1 a 3 dias úteis';
+
+    const total = p.preco * Number(campoQtd.value);
+    if (total >= dados.gratisAcima) {
+      resultado.textContent = 'Frete grátis (' + dados.nome + '). Entrega em ' + prazo + '.';
+    } else {
+      resultado.textContent = 'Frete de ' + brl(valor) + ' (' + dados.nome + '). Entrega em ' + prazo + '. Frete grátis a partir de ' + brl(dados.gratisAcima) + '.';
+    }
+  });
+})();
+
+  </script>
+
+  <script src="IMGS/conta.js?v=20261206f"></script>
+</body>
+</html>
